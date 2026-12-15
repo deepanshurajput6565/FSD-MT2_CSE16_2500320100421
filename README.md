@@ -10,6 +10,10 @@ Product-management REST API built with Node.js, Express, and MongoDB.
 
 The server listens on port `3005` by default. Set `PORT` to change it.
 
+## Browser dashboard
+
+Start the server with `npm start` and open [http://localhost:3005](http://localhost:3005). The dashboard lets you create, search, update, and delete products; add products to a customer's cart; view a user's cart; and change or remove cart items. It uses the same REST API and MongoDB database.
+
 ## Product endpoints
 
 | Method | Endpoint | Success response |
@@ -35,3 +39,14 @@ Example request:
   "description": "Adjustable LED desk lamp"
 }
 ```
+
+## Shopping cart endpoints
+
+| Method | Endpoint | Success response |
+| --- | --- | --- |
+| `POST` | `/api/cart` | `201 Created` with the cart item |
+| `GET` | `/api/cart/:userName` | `200 OK` with that user's cart items |
+| `PUT` | `/api/cart/:id` | `200 OK` with the updated cart item |
+| `DELETE` | `/api/cart/:id` | `204 No Content` |
+
+Add a cart item with JSON fields `userName`, `productId` (an existing product's MongoDB ObjectId), and `quantity` (a positive integer). Cart item IDs and product IDs that are malformed return `400 Bad Request`; missing products or cart items return `404 Not Found`.

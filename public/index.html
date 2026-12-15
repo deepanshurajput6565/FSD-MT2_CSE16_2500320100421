@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <title>Shopdesk — Store management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Shopdesk home">
+        <span class="brand-mark" aria-hidden="true">s</span>
+        <span>shopdesk<span class="brand-period">.</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Store dashboard</span>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">YOUR STORE, AT A GLANCE</p>
+          <h1>Good things<br><span>are in stock.</span></h1>
+          <p class="intro-copy">Keep your products organized and your customers' carts ready to go.</p>
+        </div>
+        <div class="intro-art" aria-hidden="true">
+          <div class="art-sun"></div>
+          <div class="art-box art-box-back"></div>
+          <div class="art-box art-box-front"><span>✳</span></div>
+          <div class="art-sparkle sparkle-one">✦</div>
+          <div class="art-sparkle sparkle-two">✳</div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Store summary">
+        <article class="stat-card">
+          <span class="stat-icon icon-lilac" aria-hidden="true">▦</span>
+          <div><p class="stat-label">Total products</p><p class="stat-value" id="product-count">—</p></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon icon-peach" aria-hidden="true">◷</span>
+          <div><p class="stat-label">Units in stock</p><p class="stat-value" id="stock-count">—</p></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon icon-mint" aria-hidden="true">♡</span>
+          <div><p class="stat-label">Items in cart</p><p class="stat-value" id="cart-count">—</p></div>
+        </article>
+      </section>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <section class="workspace">
+        <div class="catalog-column">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE CATALOG</p>
+              <h2>Your products</h2>
+            </div>
+            <button class="button button-dark" id="new-product-button" type="button">
+              <span aria-hidden="true">＋</span> Add product
+            </button>
+          </div>
+
+          <form class="product-form panel" id="product-form" hidden>
+            <div class="form-heading">
+              <div>
+                <p class="eyebrow">PRODUCT DETAILS</p>
+                <h3 id="product-form-title">Add a product</h3>
+              </div>
+              <button class="icon-button" id="close-product-form" type="button" aria-label="Close form">×</button>
+            </div>
+            <input id="product-id" type="hidden">
+            <div class="form-grid">
+              <label class="field field-wide">Product name
+                <input id="product-name" name="productName" required maxlength="120" placeholder="e.g. Everyday tote">
+              </label>
+              <label class="field">Category
+                <input id="product-category" name="category" required maxlength="80" placeholder="Accessories">
+              </label>
+              <label class="field">Price
+                <span class="input-prefix"><span>$</span><input id="product-price" name="price" type="number" min="0.01" step="0.01" required placeholder="0.00"></span>
+              </label>
+              <label class="field">Stock
+                <input id="product-stock" name="stock" type="number" min="0" step="1" required placeholder="0">
+              </label>
+              <label class="field field-wide">Description <span class="optional">(optional)</span>
+                <textarea id="product-description" name="description" rows="2" maxlength="500" placeholder="A short description of your product"></textarea>
+              </label>
+            </div>
+            <div class="form-actions">
+              <button class="button button-quiet" id="cancel-product-form" type="button">Cancel</button>
+              <button class="button button-dark" type="submit" id="save-product-button">Save product</button>
+            </div>
+          </form>
+
+          <div class="catalog-toolbar">
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="product-search" type="search" placeholder="Search products..." aria-label="Search products">
+            </label>
+            <span class="result-count" id="result-count"></span>
+          </div>
+          <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        </div>
+
+        <aside class="cart-panel">
+          <div class="cart-heading">
+            <div>
+              <p class="eyebrow">CUSTOMER VIEW</p>
+              <h2>Shopping cart <span class="cart-badge" id="cart-badge">0</span></h2>
+            </div>
+            <span class="cart-heading-icon" aria-hidden="true">♡</span>
+          </div>
+          <form class="customer-form" id="customer-form">
+            <label class="field">Customer username
+              <div class="customer-input-row">
+                <input id="customer-name" name="userName" required maxlength="80" placeholder="Enter a username">
+                <button class="button button-small button-dark" type="submit">View</button>
+              </div>
+            </label>
+          </form>
+          <div class="cart-items" id="cart-items" aria-live="polite"></div>
+          <div class="cart-summary" id="cart-summary" hidden>
+            <div><span>Items</span><strong id="cart-subtotal">$0.00</strong></div>
+            <p>Subtotal is based on current product prices.</p>
+          </div>
+          <div class="cart-footnote">
+            <span aria-hidden="true">✦</span>
+            <span>Your cart is saved and ready when you are.</span>
+          </div>
+        </aside>
+      </section>
+      <footer class="page-footer"><span>SHOPDESK</span><span>Small details. Smooth shopping.</span></footer>
+    </main>
+  </body>
+</html>
